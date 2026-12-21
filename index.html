@@ -1,23 +1,814 @@
+
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="4gwhawLYRVvx7eXaZ-FAymuvUw9jK_cRb-GuMqQ-IGg" />
+  <title>2027년 BMW 7시리즈 보험료 산정 구조·특약 할인·자차 손익분기점 실전 가이드</title>
+  <meta name="description" content="2027년 적용 기준 BMW 7시리즈(740i·740d·750e·i7) 보험료 결정 구조, 차량모델등급·고가수리비 특별요율, 가입경력 인정제도, 대물배상 한도 및 자차 자기부담금 실전 시뮬레이션을 공식 제도 근거로 정리했습니다." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="2027년 BMW 7시리즈 보험료 산정 구조·특약 할인·자차 손익분기점 실전 가이드" />
+  <meta property="og:description" content="BMW 7시리즈 트림별 보험료 변수, 고가수리비 할증요율, 가입경력 인정·대물 10억·특약 조합 시뮬레이션과 2027년 표준약관 핵심 기준 안내" />
+  <meta property="article:published_time" content="2026-12-21" />
+  <meta property="article:modified_time" content="2026-12-21" />
+
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #1b1f24;
+      --muted: #525d6b;
+      --border: #dfe4ea;
+      --accent: #164e9c;
+      --accent-soft: #eef4fc;
+      --warn-bg: #fff8eb;
+      --warn-border: #e6b85c;
+      --code-bg: #f1f3f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    header.page-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.75rem;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+    .meta-dates {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .exec-summary {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 0;
+    }
+    .exec-summary strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 15px;
+    }
+    .exec-summary p {
+      margin: 0;
+      font-size: 15px;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+    }
+    nav.toc h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      border: none;
+      padding: 0;
+    }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 18px;
+      font-size: 14.5px;
+    }
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    article.doc-body section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      line-height: 1.38;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #102a4c;
+    }
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 1.12rem;
+      line-height: 1.42;
+      color: #1c3d6e;
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .direct-answer {
+      font-weight: 500;
+      background: #f9fbfd;
+      border: 1px solid #e4ebf3;
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+    .callout-note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 15px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      margin: 14px 0;
+    }
+    .verify-tag {
+      display: inline-block;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #3a4554;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5fa;
+      font-weight: 700;
+      color: #163154;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    dl.spec-list {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fcfcfd;
+    }
+    dl.spec-list dt {
+      font-weight: 700;
+      color: #163154;
+      margin-top: 10px;
+    }
+    dl.spec-list dt:first-child { margin-top: 0; }
+    dl.spec-list dd {
+      margin: 4px 0 8px 0;
+      padding-left: 12px;
+      border-left: 2px solid #d0d9e4;
+      font-size: 15px;
+    }
+    .sim-card {
+      border: 1px solid #d2dce8;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 18px 0;
+      background: #fbfcfe;
+    }
+    .sim-card h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    .faq-item h3 {
+      margin-top: 0;
+      color: #112d52;
+    }
+    footer.page-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+    footer.page-footer h2 {
+      font-size: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      color: var(--text);
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.42rem; }
+      header.page-header, article.doc-body section, footer.page-footer {
+        padding: 20px 16px;
+      }
+      table { font-size: 13.8px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "2027년 BMW 7시리즈 보험료 산정 구조·특약 할인·자차 손익분기점 실전 가이드",
+        "description": "2027년 적용 기준 BMW 7시리즈(740i·740d·750e·i7) 자동차보험료 결정 구조, 차량모델등급·고가수리비 특별요율, 가입경력 인정제도, 대물배상 한도 및 자차 자기부담금 시뮬레이션",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21"
+      },
+      {
+        "@type": "Article",
+        "headline": "2027년 BMW 7시리즈 보험료 산정 구조·특약 할인·자차 손익분기점 실전 가이드",
+        "description": "BMW 7시리즈 트림별 보험료 결정 변수와 2027년 자동차보험 표준약관 기준, 가입경력·대물한도·특약할인·자차 자기부담금 실전 시뮬레이션 분석",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "keywords": [
+          "BMW 7시리즈 보험료",
+          "BMW 740i 보험료",
+          "BMW i7 보험료",
+          "차량모델등급",
+          "고가수리비 특별요율",
+          "자동차보험 가입경력 인정제도",
+          "물적사고 할증기준금액"
+        ],
+        "about": [
+          { "@type": "Thing", "name": "BMW 7 Series" },
+          { "@type": "Thing", "name": "자동차보험" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "BMW 7시리즈 보험료가 동급 가격대 국산 플래그십 세단보다 높게 산출되는 이유는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BMW 7시리즈는 차량기준가액이 1억 5,000만 원에서 2억 3,000만 원대 이상으로 높을 뿐 아니라, 수입 부품 단가와 공임을 반영한 차량모델등급 및 고가수리비 특별요율이 자기차량손해 담보에 동시 적용되기 때문입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "BMW 7시리즈를 첫차로 구매할 때 부모님과 공동명의(99 대 1)를 하면 보험료가 무조건 내려가나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "등록원부상 지분 비율(99:1) 자체가 보험료를 낮추는 것이 아니라, 운전경력이 길고 할인·할증등급이 우량한 부모님을 보험계약상 '기명피보험자'로 지정할 때 비로소 초기 할증이 억제됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "대물배상 한도는 2억 원이면 충분한가요, 아니면 10억 원까지 높여야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "고급 수입차와 전동화 차량 비중이 높아진 도로 환경에서는 다중 추돌이나 고가차 전손 시 2억 원 한도를 초과할 수 있으므로, 연간 추가 보험료 부담이 적은 5억~10억 원 설정이 실무상 안전합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "BMW 740i(가솔린), 750e(PHEV), i7(전기차) 중 보험 가입 시 주의할 점은 어떻게 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "가솔린·디젤 모델과 달리 플러그인 하이브리드(750e) 및 순수전기차(i7)는 고전압 배터리 손상 시 수리비와 부품 감가상각 적용 기준이 까다로우므로 물적사고 할증기준금액 200만 원과 긴급 견인 확대 특약을 필수 점검해야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "가벼운 접촉사고로 수리비가 70만 원 나왔는데 자차 보험 처리를 하는 게 유리한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "자기부담금(최소 20만 원)을 공제한 실질 보상액은 50만 원이지만, 보험 처리 시 향후 3년간 무사고 할인이 유예되고 추가 사고 시 할증 위험이 생기므로 소액 단독 손상은 자비 수리와의 손익 비교가 필수입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "가족이나 지인이 하루만 내 BMW 7시리즈를 운전하려면 보험 변경 효력이 언제부터 발생하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "기존 계약의 운전자 범위·연령 한정 변경이나 단기운전자 확대 특약은 당일 24시(익일 00시)부터 보장이 개시되므로 반드시 운전 전날까지 변경 및 결제를 마쳐야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2026년 하반기~2027년 적용 자동차보험 표준약관 개정은 BMW 7시리즈 오너에게 어떤 영향을 주나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026년 9월 시행된 경상환자 8주 초과 치료 심사 및 향후치료비 지급 합리화는 불필요한 대인 배상 누수를 줄이는 방향이며, 2027년에는 가입 특약만 담은 맞춤형 약관 제공과 경력 인정 안내 강화로 소비자 확인 편의가 높아집니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="badge-row">
+        <span class="badge">2027년 적용 제도 반영</span>
+        <span class="badge">자동차보험 실무·요율 분석</span>
+      </div>
+      <h1>BMW 7시리즈 보험료 산정 구조와 절감·보상 실전 가이드 (2027년 기준)</h1>
+      <div class="meta-dates">
+        작성·확인 기준일: <time datetime="2026-12-21" data-auto-date="latest">2026년 12월 21일</time> · 적용 대상: 2027년도 책임개시 개인·업무용 자동차보험 계약
+      </div>
+      <div class="exec-summary" role="note" aria-label="핵심 요약">
+        <strong>핵심 결론 (Executive Summary)</strong>
+        <p>BMW 7시리즈 보험료는 차량가격 자체보다 <strong>운전자 요율(우량할인·불량할증등급 29단계 및 가입경력요율 3년 구간)</strong>과 <strong>자기차량손해 담보 변수(차량기준가액 1.5억~2.3억 원대·차량모델등급·고가수리비 특별요율)</strong>의 결합으로 결정됩니다. 첫차·신규 가입자는 가입경력 인정제도와 운전자 범위·연령 한정을 우선 확보하고, 고가 수입차 운행 특성을 고려해 대물배상 10억 원·물적사고 할증기준금액 200만 원·첨단안전장치(ADAS)·UBI 특약을 조합하는 것이 실질 비용과 배상 리스크를 동시에 낮추는 핵심 전략입니다.</p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="문서 목차">
+      <h2>문서 목차</h2>
+      <ol>
+        <li><a href="#sec-structure">BMW 7시리즈 보험료 산정 구조와 트림별 변수</a></li>
+        <li><a href="#sec-driver-rate">운전자 연령·가입경력·무사고 등급 할인 원리</a></li>
+        <li><a href="#sec-riders">주요 할인 특약별 적용 요건 및 통상 할인율</a></li>
+        <li><a href="#sec-edge-cases">공동명의·자기부담금·고가차 실무 분기점</a></li>
+        <li><a href="#sec-simulations">조건 변경 전/후 초세분화 실전 시뮬레이션 3건</a></li>
+        <li><a href="#sec-regulations">법적 근거 및 2026~2027년 최신 약관 변화</a></li>
+        <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      </ol>
     </nav>
+
     <main>
-      <h1>Home page</h1>
+      <article class="doc-body">
+
+        <section id="sec-structure">
+          <h2>1. BMW 7시리즈 보험료 산정 구조와 트림별 변수</h2>
+          <p class="direct-answer">BMW 7시리즈 자동차보험료는 의무 담보(대인배상Ⅰ·대물배상 2천만 원)와 임의 담보(대인배상Ⅱ·대물 초과·자기차량손해·자기신체사고/자동차상해) 보험료를 합산한 뒤, 차량모델등급과 운전자 할인·할증계수를 곱해 산출됩니다. 특히 차량가액 비중이 높은 <strong>자기차량손해(자차) 담보</strong>가 전체 보험료의 절반 이상을 좌우하는 경향이 뚜렷합니다.</p>
+
+          <p>국내 시판 중인 7세대 BMW 7시리즈(G70 및 2026년 11월 국내 출시된 부분변경 더 뉴 7시리즈 포함)는 파워트레인과 에디션 구성에 따라 신차 출고가가 약 1억 5,210만 원에서 2억 3,500만 원대까지 분포합니다. 보험료 산정 시에는 실제 할인 구매가가 아니라 <strong>보험개발원이 분기마다 고시하는 차량기준가액</strong>이 적용되므로, 연식이 1년 경과할 때마다 자차 가입금액이 감가되면서 자차 보험료도 순차 변동됩니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>구분 (트림·파워트레인)</th>
+                  <th>국내 출고가대 (참고)</th>
+                  <th>보험료 산정 시 핵심 체크 변수</th>
+                  <th>차량모델등급 (1~26등급)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>740i / 740 xDrive</strong><br />(가솔린 3.0)</td>
+                  <td>약 1억 6,190만~1억 9,600만 원대</td>
+                  <td>기준 트림 대비 M 스포츠 프로·리미티드 등 옵션별 차량기준가액 차이 반영</td>
+                  <td><span class="verify-tag">[직접 확인 필요: 보험개발원 차량모델등급 조회]</span></td>
+                </tr>
+                <tr>
+                  <td><strong>740d xDrive</strong><br />(디젤 3.0)</td>
+                  <td>약 1억 5,210만~1억 7,070만 원대</td>
+                  <td>7시리즈 라인업 중 상대적으로 낮은 차량기준가액 구간, 법인·장거리 주행 시 마일리지 특약 구간 유의</td>
+                  <td><span class="verify-tag">[직접 확인 필요: 보험개발원 차량모델등급 조회]</span></td>
+                </tr>
+                <tr>
+                  <td><strong>750e xDrive</strong><br />(플러그인 하이브리드)</td>
+                  <td>약 2억 250만~2억 550만 원대</td>
+                  <td>차량기준가액 2억 원 이상 구간, 고전압 배터리·전동화 구동계 손상 수리비 및 감가상각 기준 적용</td>
+                  <td><span class="verify-tag">[직접 확인 필요: 보험개발원 차량모델등급 조회]</span></td>
+                </tr>
+                <tr>
+                  <td><strong>i7 50 / 60 / M70 xDrive</strong><br />(순수 전기차)</td>
+                  <td>약 1억 6,990만~2억 3,500만 원대</td>
+                  <td>친환경차량 중요부품 감가상각·대차료 특칙 적용, 배터리 팩 하부 손상 대비 긴급 견인 거리 확대 특약 필수</td>
+                  <td><span class="verify-tag">[직접 확인 필요: 보험개발원 차량모델등급 조회]</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>차량모델등급과 고가수리비 특별요율의 작동 원리</h3>
+          <p class="direct-answer">보험개발원 차량모델등급(1~26등급)은 숫자가 낮을수록 사고 시 손상성·수리비 부담이 크다는 뜻이며, 1등급에 가까워질수록 자기차량손해 참조 등급요율이 최대 200%까지 높아집니다. 여기에 차종별 평균 수리비가 전체 평균 수리비의 120%를 넘으면 <strong>고가수리비 차량 특별요율</strong>이 자차 담보에 별도 할증으로 추가됩니다.</p>
+          <p>BMW 7시리즈처럼 범퍼·키드니 그릴·헤드램프 부위에 첨단 주행보조(ADAS) 레이더와 카메라, 어댑티브 LED 모듈이 집중된 대형 수입 세단은 저속 추돌에서도 부품 교체 단가가 높아 수입차 평균 모델등급이 국산차 대비 낮게(비싼 요율 구간에) 형성되는 구조입니다. 등급 간 참조요율 차이는 통상 5~10% 수준으로 매년 최대 ±2등급 범위에서 조정되며, 실제 손해보험사별 적용 요율은 자사 손해율에 따라 달라집니다.</p>
+        </section>
+
+        <section id="sec-driver-rate">
+          <h2>2. 운전자 연령·가입경력·무사고 등급 할인 원리</h2>
+          <p class="direct-answer">자동차보험에서 운전자 위험도를 반영하는 2대 축은 <strong>사고 이력 기반 우량할인·불량할증등급(총 29등급)</strong>과 <strong>운전 기간 기반 보험가입경력요율(3년 기준)</strong>입니다. 동일 차종이라도 두 지표를 모두 최고 우량 구간으로 채우면 최초 무경력 가입자 대비 절반 이하 수준으로 보험료 기준 지수가 낮아집니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>평가 항목</th>
+                  <th>세부 구간 및 체계</th>
+                  <th>공식 제도 기준 적용률 / 변화 폭</th>
+                  <th>BMW 7시리즈 가입 시 실무 포인트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>우량할인·불량할증등급</strong></td>
+                  <td>1Z(최저·할증) ~ 29P(최고·할인)<br />최초 가입 시 기본 <strong>11Z</strong> 부여</td>
+                  <td>
+                    참조순보험요율 기준 1등급 하락(1점) 시 약 <strong>7.1%</strong> 할증<br />
+                    (공시 예시: 11Z 73.0%~82.8% / 29등급 30% 수준 / 1등급 180.5%~200%)
+                  </td>
+                  <td>무사고 1년마다 1등급씩 상승, 사고 발생 시 3년간 할인 유예 후 재평가</td>
+                </tr>
+                <tr>
+                  <td><strong>보험가입경력요율</strong></td>
+                  <td>1년 미만 / 1년 / 2년 / 3년 이상<br />(최대 3년 누적 반영)</td>
+                  <td>
+                    금감원 안내(2026.11) 참조요율 기준:<br />
+                    1년 미만 <strong>100.0%</strong> → 1년 <strong>79.7%</strong> → 2년 <strong>72.7%</strong> → 3년 이상 <strong>71.1%</strong>
+                  </td>
+                  <td>타사·해외 보험, 군 운전병, 관공서·법인 운전직, 장기렌트, 종피보험자 경력 합산 가능</td>
+                </tr>
+                <tr>
+                  <td><strong>경력단절 재가입 보호</strong></td>
+                  <td>종료일로부터 3년 초과 미가입 후 재가입 시</td>
+                  <td>과거 장기 무사고자(15~29등급) 재가입 시 11등급 초기화 대신 <strong>12~26등급</strong>(전계약-3등급) 반영</td>
+                  <td>장기 해외 체류·법인차 이용 후 개인 명의로 7시리즈 출고 시 기존 무사고 등급 복원 필수 확인</td>
+                </tr>
+                <tr>
+                  <td><strong>운전자 범위·연령 한정</strong></td>
+                  <td>피보험자 1인·부부·가족·누구나 / 만 21·24·26·30·35·43·48세 이상 등</td>
+                  <td>금융감독원 예시 기준 1인 한정(약 19.4%↓) + 연령 한정(약 33.3%↓) 동시 설정 시 약 <strong>46.2%</strong> 절감</td>
+                  <td>실제 운전하는 최연소자 연령 기준 설정, 가끔 타는 가족은 단기운전자 특약 분리</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-note">
+            <strong>주의:</strong> 위 적용률은 금융감독원 보도자료(2024년 4월·2026년 11월), 보험개발원 참조순보험요율서 및 2027년 1월 적용 손해보험사 공시 기준을 요약한 참고 지표이며, 실제 가입 시점의 보험사별·담보별 요율표에 따라 차이가 발생합니다.
+          </div>
+        </section>
+
+        <section id="sec-riders">
+          <h2>3. 주요 할인 특약별 적용 요건 및 통상 할인율</h2>
+          <p class="direct-answer">자동차보험 할인 특약은 가입 시 자동 적용되지 않으므로 계약자가 직접 증빙을 등록하고 선택해야 합니다. BMW 7시리즈는 첨단 주행보조(ADAS) 기본 사양이 충실하고 주행 데이터 연동이 가능해 <strong>첨단안전장치·안전운전(UBI)·마일리지 특약</strong>의 체감 절감 폭이 특히 큽니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>할인 특약명</th>
+                  <th>적용 요건 및 증빙 방법</th>
+                  <th>통상 할인율 범위 (보험사별 상이)</th>
+                  <th>BMW 7시리즈 실무 체크리스트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>마일리지(주행거리) 특약</strong></td>
+                  <td>계약 개시·종료 시점 계기판 사진 등록(연간 주행거리 약정 정산)</td>
+                  <td>연 5,000km 이하 약 <strong>23~28%</strong> 수준<br />연 1,000km 이하 최대 <strong>45.9%</strong></td>
+                  <td>법인·세컨드카 등 단거리 운행 비중이 높은 7시리즈 차주에게 가장 환급 효과가 큰 특약</td>
+                </tr>
+                <tr>
+                  <td><strong>첨단안전장치(ADAS) 할인</strong></td>
+                  <td>전방충돌방지보조·차로이탈경고/유지 등 출고 기본 장착 확인</td>
+                  <td>약 <strong>0.1% ~ 24.1%</strong> 범위<br />(장치 개수·차량 연식·보험사별 차등)</td>
+                  <td>차대번호 연동 자동 조회 누락 시 차량 출고 사양서 제출로 중복 장치 반영 여부 확인</td>
+                </tr>
+                <tr>
+                  <td><strong>안전운전 점수(UBI) 특약</strong></td>
+                  <td>T맵·카카오내비·현대/기아/BMW 커넥티드 데이터 안전점수 일정 기준(예: 70~80점 이상) 충족</td>
+                  <td>약 <strong>0.3% ~ 29.5%</strong> 범위</td>
+                  <td>최근 6개월 주행거리 기준(예: 500~1,000km 이상) 미달 시 가입 불가하므로 출고 직후 주행 데이터 누적 필요</td>
+                </tr>
+                <tr>
+                  <td><strong>블랙박스 장착 할인</strong></td>
+                  <td>차량 내 고정 장착된 블랙박스 전면 및 거치 사진 등록</td>
+                  <td>약 <strong>2.0% ~ 7.9%</strong> 범위</td>
+                  <td>BMW 순정 드라이브 레코더(빌트인 캠 기능) 인정 여부는 보험사별 기준이 달라 사전 확인 필요</td>
+                </tr>
+                <tr>
+                  <td><strong>자녀사랑 할인 특약</strong></td>
+                  <td>기명피보험자 본인 또는 배우자 기준 태아~일정 연령 이하 자녀 가족관계증명서·임신확인서 제출</td>
+                  <td>약 <strong>3.0% ~ 15.0%</strong> 내외<br />(자녀 수·연령 구간별 상이)</td>
+                  <td>운전자 범위가 부부 한정 또는 기명 1인 한정일 때와 가족 한정일 때 할인율이 다르게 책정됨</td>
+                </tr>
+                <tr>
+                  <td><strong>차량 5부제·전자약관 등</strong></td>
+                  <td>주중 1일 미운행 약정(5부제), 모바일 약관 수령 등</td>
+                  <td>5부제 특약 연 <strong>2.0%</strong>(전 보험사 동일 기준), 전자약관·대중교통 등 소폭 추가</td>
+                  <td>5부제 특약은 마일리지 특약과 중복 가입 가능 여부를 가입 보험사 약관으로 사전 대조 필요</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>특약 할인 합산 시 주의점:</strong> 여러 특약을 동시에 선택하더라도 단순 산술 합산(예: 25% + 20% = 45%)으로 차감되지 않으며, 보험사 요율 산식상 기본보험료 또는 특약 적용 대상 담보(예: 자차 제외 대인·대물·자손만 할인 등)에 따라 단계별 곱셈 또는 상한 캡이 적용됩니다.</p>
+        </section>
+
+        <section id="sec-edge-cases">
+          <h2>4. 공동명의·자기부담금·고가차 실무 분기점</h2>
+          <p class="direct-answer">BMW 7시리즈처럼 차량가액과 수리비가 큰 차량은 가입 단계의 <strong>공동명의·경력 등록</strong>과 사고 발생 후 <strong>자기부담금·물적사고 할증기준·렌트비 산정</strong>에서 일반 국산차와 다른 실무 예외 기준이 작동합니다.</p>
+
+          <dl class="spec-list">
+            <dt>① 단독명의 vs 공동명의(99:1 지분) 및 경력 인정 기준</dt>
+            <dd>자동차등록원부상 지분율(예: 부모 99%·자녀 1% 또는 자녀 99%·부모 1%)은 보험료 계산에 직접 반영되지 않습니다. 보험료를 결정하는 핵심은 <strong>자동차보험 증권상 누가 기명피보험자(주운전자)인가</strong>이며, 공동명의자 중 무사고 경력이 길고 연령이 높은 사람을 기명피보험자로 두고 다른 공동명의자(종피보험자)를 운전자 범위에 포함해야 보험료가 낮아집니다. 단, 종피보험자가 향후 본인 단독 명의로 보험을 분리할 때 경력을 인정받으려면 계약 시 <strong>가입경력 인정대상자(계약당 최대 2명)</strong>로 별도 지정해야 하며, 종피보험자 무사고 경력 인정은 해당 계약 전체 피보험자의 최근 3년 내 무사고 요건을 충족해야 합니다.</dd>
+
+            <dt>② 자차 자기부담금 20%(최소 20만 원~최대 50만 원) 손익분기점</dt>
+            <dd>자기차량손해 담보는 정률제(손해액의 20% 또는 30%)가 적용되며, 물적사고 할증기준금액 200만 원 선택 시 자기부담금 20% 기준 <strong>최소 20만 원·최고 50만 원</strong> 한도가 붙습니다(전손 사고 시에는 자기부담금 미공제). 따라서 수리비 100만 원 미만 소액 구간에서는 최소 자기부담금 20만 원 공제 후 실보상액이 작아지는 반면, 300만 원 이상 고액 수리에서는 자기부담금이 50만 원으로 고정되어 보험 처리 효율이 급격히 올라갑니다. 또한 자차보험은 실제 수리한 경우에만 보상되며 <strong>미수선수리비 지급이 원칙적으로 폐지</strong>되어 있습니다.</dd>
+
+            <dt>③ 물적사고 할증기준금액(200만 원)과 '자차+대물 합산' 및 '1억 초과 추가점수'</dt>
+            <dd>물적사고 할증기준금액(50만·100만·150만·200만 원 중 선택)은 대물배상 지급액과 자차 지급액(총 수리비에서 자기부담금 공제 후 금액)을 <strong>합산해 판정</strong>합니다. 예를 들어 대물 130만 원과 자차 지급액 90만 원이 동시에 발생하면 합계 220만 원으로 200만 원을 초과해 사고점수 1점(1등급 할증)이 부과됩니다. 200만 원 이하이면 0.5점이 부과되어 당장 등급이 내려가지 않지만 3년간 무사고 할인이 유예되며, 3년 내 0.5점 사고가 한 번 더 쌓이면 1점으로 합산돼 할증됩니다. 더불어 자기차량손해 지급액이 <strong>1억 원을 초과</strong>하는 대형 사고 시에는 추가 점수 1점이 별도 부과될 수 있습니다.</dd>
+
+            <dt>④ 고가차 사고 시 대차료(렌트비) 및 저가차 할증 보호 별도점수</dt>
+            <dd>자동차보험 표준약관상 상대방 과실로 BMW 7시리즈를 수리할 때 지급되는 대차료는 '동종 차량'이 아니라 <strong>배기량과 연식이 유사한 동급 차량의 최저요금</strong>을 한도로 인정됩니다(2023년 이후 친환경차량 대차료 기준도 명확화). 반대로 BMW 7시리즈 같은 고가 차량이 큰 과실로 저가 차량과 충돌해 저가 피해 차량의 배상액이 가해 고가 차량 배상액의 3배 이상이면서 200만 원을 초과한 경우, 고가 가해 차량에는 사고점수 외 별도 점수 1점이 가산되고 저가 피해 차량은 0.5점만 적용해 할증을 유예하는 형평성 제도가 운영됩니다.</dd>
+
+            <dt>⑤ 중도 계약 변경(운전자 범위·연령·단기운전자 특약) 효력 시점</dt>
+            <dd>신차를 인도받아 처음 의무·종합보험에 가입할 때는 보험료 납입 시점부터 즉시 효력이 개시되지만, 이미 유지 중인 계약의 <strong>운전자 범위 확대, 최저 연령 하향, 단기(임시)운전자 확대 특약</strong>은 변경 신청 당일 <strong>24시(익일 00시)부터 보장이 시작</strong>됩니다. 당일 오후에 변경 결제 후 바로 운전하다 사고가 나면 대인배상Ⅰ을 제외한 임의담보(대인Ⅱ·대물·자차)가 면책되므로 반드시 운행 전날 자정 이전에 변경을 완료해야 합니다.</dd>
+          </dl>
+        </section>
+
+        <section id="sec-simulations">
+          <h2>5. 조건 변경 전/후 초세분화 실전 시뮬레이션 3건</h2>
+          <p class="direct-answer">BMW 7시리즈의 실제 확정 보험료는 개별 차량모델등급과 보험사 손해율에 따라 달라지므로, 아래 시뮬레이션은 <strong>보험개발원 참조순보험요율과 공식 약관 한도를 기준으로 한 기준 지수(100.0) 및 법정 한도 비교 모델</strong>로 구성했습니다.</p>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 1: 첫차 기준(만 29세) 가입경력 인정제도 등록 전 vs 후 비교</h3>
+            <p><strong>① 전제 조건:</strong> 만 29세 직장인이 BMW 740i xDrive(차량기준가액 약 1억 6,000만 원대 가정, <span class="verify-tag">[직접 확인 필요: 보험개발원 차량모델등급 및 최종 원 단위 산출액 조회]</span>)를 첫 본인 명의 개인용으로 신규 가입하는 경우. 변경 전은 본인 명의 보험 이력 0년(무경력 11Z), 변경 후는 부친 명의 차량에서 종피보험자로 3년 무사고 운전 후 경력 인정 등록(가입경력 3년 이상 + 무사고 3년 인정) 조건.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>비교 항목</th>
+                    <th>변경 전 (경력 미등록·무경력 첫 가입)</th>
+                    <th>변경 후 (종피보험자 3년 무사고 경력 인정 후)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>가입경력요율 (참조요율)</strong></td>
+                    <td>1년 미만 구간: <strong>100.0%</strong> (할증 구간)</td>
+                    <td>3년 이상 구간: <strong>71.1%</strong> (약 28.9%p 인하)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>우량할인·불량할증등급</strong></td>
+                    <td>최초 기본등급 <strong>11Z</strong> (공시 예시 73.0%~82.8%)</td>
+                    <td>최근 3년 무사고 인정 반영 시 최대 <strong>14Z</strong> 수준 개선 (공시 예시 62.7%~63.0%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>복합 요율 지수 변화</strong></td>
+                    <td>기준 지수 <strong>100.0</strong> (초기 할증 상태)</td>
+                    <td>약 <strong>54~61 수준</strong> (금감원 2026.11 사례 기준 경력+무사고 동시 인정 시 약 46% 내외 절감 구조)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>실무 확인 포인트</strong></td>
+                    <td>이미 가입했더라도 3년 이내 과거 경력(군 운전병·장기렌트·가족보험) 소급 제출 시 차액 환급 가능</td>
+                    <td>부친 보험 계약 기간 중 전체 피보험자 사고 이력이 없어야 무사고 경력까지 동시 인정</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 2: 대물배상 2억 원 vs 10억 원 설정 시 비용·배상 한도 비교</h3>
+            <p><strong>① 전제 조건:</strong> BMW 750e xDrive 또는 i7(차량기준가액 약 2억 원대) 운전자가 도심 교차로에서 본인 과실 80%로 고가 수입 세단 1대와 후행 차량 1대를 연쇄 추돌. 상대 차량 2대 수리비(1억 7,500만 원) + 수리 기간 동급 최저요금 대차료(2,500만 원) + 도로 시설물 복구비(3,000만 원)로 <strong>본인 과실분 대물 확정 손해액 2억 3,000만 원</strong>(다중 추돌 심화 시 3억 5,000만 원 가정) 발생.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>비교 항목</th>
+                    <th>대물배상 2억 원 설정</th>
+                    <th>대물배상 10억 원 설정</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>연간 추가 보험료 차이</strong></td>
+                    <td>기본 비교 기준 (소액 절감)</td>
+                    <td>통상 <strong>연 수천 원 ~ 1~2만 원 내외 소폭 추가</strong><br /><span class="verify-tag">[직접 확인 필요: 가입 보험사 견적 화면 차액]</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2억 3,000만 원 사고 시 보험사 보상</strong></td>
+                    <td>한도 <strong>2억 원</strong>까지만 지급</td>
+                    <td><strong>2억 3,000만 원 전액</strong> 보상 (잔여 한도 7억 7,000만 원)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>운전자 개인 자비 배상액</strong></td>
+                    <td>한도 초과분 <strong>3,000만 원</strong> 개인 자비 부담<br />(3억 5,000만 원 사고 시 1억 5,000만 원 부담)</td>
+                    <td><strong>0원</strong> (10억 원 한도 내 전액 보험 처리)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>운전 전략 권고</strong></td>
+                    <td>수입차·전기차·고가 상가 밀집 지역 주행 시 리스크 과다</td>
+                    <td>대물 10억 원 상향 시 비용 대비 파산 리스크 방어 효과 극대화</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 3: 특약 조합(마일리지·UBI·ADAS) 할인 체감 &amp; 자차 자기부담금·할증 분기점</h3>
+            <p><strong>① 전제 조건 (3-A 특약 할인):</strong> 만 38세, 가입경력 3년 이상, 기명피보험자 1인 한정, BMW 740i xDrive 기준. 특약 미적용 상태(기본 지수 100.0)에서 ① 첨단안전장치(ADAS) 할인, ② UBI 안전운전 점수 할인, ③ 블랙박스 할인, ④ 연 5,000km 이하 마일리지 후할인(만기 환급)을 순차 결합한 모델.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>적용 단계</th>
+                    <th>적용 특약 및 통상 할인 범위</th>
+                    <th>선할인 / 후환급 구분</th>
+                    <th>누적 체감 지수 (참고 모델, 100.0 기준)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>변경 전 (기본)</strong></td>
+                    <td>1인·만 35세 이상 한정, 할인 특약 미선택</td>
+                    <td>기본 출고 기준</td>
+                    <td><strong>100.0</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>1단계: 차량 장치 특약</strong></td>
+                    <td>ADAS(약 0.1~24.1%, 예: 8% 가정) + 블랙박스(약 2~7.9%, 예: 3% 가정)</td>
+                    <td>가입 시 즉시 선할인</td>
+                    <td>약 <strong>89.2</strong> (약 10~11% 수준 선할인 모델)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2단계: 운전습관 특약</strong></td>
+                    <td>UBI 안전운전 점수(약 0.3~29.5%, 예: 12% 가정) 추가</td>
+                    <td>가입 시 즉시 선할인</td>
+                    <td>약 <strong>78.5</strong> (실제 납입 보험료 약 21.5% 내외 절감 모델)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3단계: 주행거리 정산</strong></td>
+                    <td>연 5,000km 이하 마일리지(약 23~28%, 예: 25% 가정) 만기 환급</td>
+                    <td>만기 시 계좌 환급(후할인)</td>
+                    <td>실질 체감 지수 약 <strong>58.9</strong><br />(사후 환급 포함 총 체감 약 41% 절감 구조)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="callout-note"><strong>지수 산출 고지:</strong> 위 지수는 각 특약의 통상 할인 범위 내 대표 가정치를 복리(곱셈) 적용한 예시 모델입니다. 실제 손해보험사마다 특약 할인 적용 대상 담보(자차 포함 여부 등)와 합산 방식이 다르므로 <span class="verify-tag">[직접 확인 필요: 가입 보험사 다이렉트 특약 조합 견적]</span>을 통해 확인해야 합니다.</p>
+
+            <p><strong>② 전제 조건 (3-B 자차 자기부담금 및 물적사고 할증기준 200만 원 분기점):</strong> 자기부담금 20%(최소 20만 원·최고 50만 원), 물적사고 할증기준금액 200만 원 가입 상태에서 BMW 7시리즈 수리비 규모별 3가지 사례 비교.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>사고 사례 (수리비·보상 구조)</th>
+                    <th>운전자 자기부담금</th>
+                    <th>보험사 지급액 (합산 기준)</th>
+                    <th>사고점수 및 향후 3년 갱신 영향</th>
+                    <th>실무 판단</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>사례 A: 단독 경미 스크래치</strong><br />자차 수리비 <strong>70만 원</strong></td>
+                    <td>20%는 14만 원이나 <strong>최소 한도 20만 원</strong> 적용</td>
+                    <td><strong>50만 원</strong><br />(200만 원 이하)</td>
+                    <td><strong>0.5점</strong> (등급 유지, 단 <strong>3년간 무사고 할인 유예</strong> + 3년 내 0.5점 추가 시 1점 할증)</td>
+                    <td>향후 3년 할인 유예 손실과 7시리즈 기본 보험료 규모를 비교해 <strong>자비 수리 검토 구간</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>사례 B: 범퍼+센서+램프 파손</strong><br />자차 수리비 <strong>450만 원</strong></td>
+                    <td>20%는 90만 원이나 <strong>최고 한도 50만 원</strong> 캡 적용</td>
+                    <td><strong>400만 원</strong><br />(200만 원 초과)</td>
+                    <td><strong>1.0점</strong> (1등급 할증, 약 7.1% 수준 인상 + 3년 사고요율 반영)</td>
+                    <td>자기부담금 상한(50만 원) 대비 보상액(400만 원)이 압도적이므로 <strong>자차 처리 유리</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>사례 C: 대물+자차 동시 발생</strong><br />대물 130만 원 + 자차 수리비 110만 원</td>
+                    <td>자차 110만 원 × 20% = <strong>22만 원</strong></td>
+                    <td>대물 130만 + 자차 88만 = <strong>합계 218만 원</strong></td>
+                    <td>각각 200만 원 이하여도 <strong>합산액이 200만 원 초과</strong>해 <strong>1.0점</strong> 부과</td>
+                    <td>대물·자차 합산 함정 주의 구간 (소액이면 대물만 처리하거나 자비 분산 검토 필요)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-regulations">
+          <h2>6. 법적 근거 및 2026~2027년 최신 약관 변화</h2>
+          <p class="direct-answer">BMW 7시리즈 자동차보험 계약과 보상은 <strong>자동차손해배상보장법</strong>(의무보험 한도)과 <strong>금융감독원 자동차보험 표준약관</strong>(보상 기준 및 할증 원칙), <strong>보험개발원 참조순보험요율·차량모델등급 제도</strong>에 근거해 운영됩니다.</p>
+
+          <ul>
+            <li><strong>의무보험(책임보험) 법정 한도 (자동차손해배상보장법 시행령 제3조):</strong> 대인배상Ⅰ은 피해자 1인당 사망·후유장애 최고 1억 5,000만 원(사망 최저 2,000만 원), 부상은 상해등급(1~14급)별 한도(예: 1급 3,000만 원, 12급 120만 원)를 적용하며, 대물배상 의무 한도는 사고 1건당 2,000만 원입니다. 미가입 시 과태료 부과 대상이므로 만기 24시 이전에 반드시 갱신해야 합니다.</li>
+            <li><strong>경상환자 8주 초과 치료 심사 및 향후치료비 합리화 (2026년 9월·10월 시행 표준약관 개정):</strong> 2026년 9월 10일 이후 사고부터 상해등급 12~14급 경상환자가 8주를 초과해 치료받으려면 자동차손해배상진흥원 등 전문의료인의 치료 필요성 심사를 거쳐야 하며, 2026년 10월 25일 이후 책임개시 계약부터는 향후치료비가 장래 치료 필요성이 인정되는 중상환자(1~11급) 중심으로 지급되도록 개편되어 대인배상 보험금 누수 억제에 반영됩니다.</li>
+            <li><strong>청년층 경력 인정 안내 강화 및 2027년 맞춤형 약관 개편 (금융감독원·손해보험협회 발표):</strong> 2026년 11월 가입 절차 개편으로 온라인·대면 채널 모두 종피보험자 경력 인정과 할인 특약 안내가 의무화되었으며, 금융당국의 보험약관 개선방안에 따라 2027년부터는 가입자가 선택한 담보·특약만 수록한 맞춤형 약관 및 분쟁 빈발 용어 안내가 순차 적용됩니다.</li>
+          </ul>
+        </section>
+
+        <section id="sec-faq">
+          <h2>7. 자주 묻는 질문 (FAQ)</h2>
+
+          <div class="faq-item">
+            <h3>BMW 7시리즈 보험료가 동급 가격대 국산 플래그십 세단보다 높게 산출되는 이유는 무엇인가요?</h3>
+            <p class="direct-answer">BMW 7시리즈는 차량기준가액이 1억 5,000만 원에서 2억 3,000만 원대 이상으로 높을 뿐 아니라, 수입 부품 단가와 공임을 반영한 차량모델등급 및 고가수리비 특별요율이 자기차량손해 담보에 동시 적용되기 때문입니다.</p>
+            <p>동일한 차량 가격대라도 국산 플래그십 대비 저속 충돌 시 외판·범퍼·헤드램프·센서 모듈의 수입 부품 교체 비용이 크면 보험개발원 차량모델등급이 낮은(요율이 비싼) 구간에 배치되고, 평균 수리비 120% 초과 시 부과되는 고가수리비 특별요율까지 자차 담보에 반영됩니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>BMW 7시리즈를 첫차로 구매할 때 부모님과 공동명의(99 대 1)를 하면 보험료가 무조건 내려가나요?</h3>
+            <p class="direct-answer">등록원부상 지분 비율(99:1) 자체가 보험료를 낮추는 것이 아니라, 운전경력이 길고 할인·할증등급이 우량한 부모님을 보험계약상 '기명피보험자'로 지정할 때 비로소 초기 할증이 억제됩니다.</p>
+            <p>지분을 99:1로 나누는 이유는 추후 단독 명의로 지분을 넘길 때 발생하는 취득세와 세금 계산을 단순화하기 위함입니다. 또한 실제 운전하는 자녀를 부모님 계약의 운전자 범위와 연령 조건에 반드시 포함해야 하며, 추후 독립 시 경력 인정을 받으려면 가입경력 인정대상자 등록을 별도로 신청해야 합니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>대물배상 한도는 2억 원이면 충분한가요, 아니면 10억 원까지 높여야 하나요?</h3>
+            <p class="direct-answer">고급 수입차와 전동화 차량 비중이 높아진 도로 환경에서는 다중 추돌이나 고가차 전손 시 2억 원 한도를 초과할 수 있으므로, 연간 추가 보험료 부담이 적은 5억~10억 원 설정이 실무상 안전합니다.</p>
+            <p>대물배상에는 상대 차량 수리비뿐만 아니라 수리 기간 대차료, 영업 손실, 도로 가드레일·상가 시설물 복구비까지 합산됩니다. 한도를 2억 원에서 10억 원으로 높여도 추가 보험료는 통상 연 수천 원~1~2만 원 수준에 불과하므로 한도 초과에 따른 개인 파산 위험을 막기 위해 10억 원 설정이 널리 권장됩니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>BMW 740i(가솔린), 750e(PHEV), i7(전기차) 중 보험 가입 시 주의할 점은 어떻게 다른가요?</h3>
+            <p class="direct-answer">가솔린·디젤 모델과 달리 플러그인 하이브리드(750e) 및 순수전기차(i7)는 고전압 배터리 손상 시 수리비와 부품 감가상각 적용 기준이 까다로우므로 물적사고 할증기준금액 200만 원과 긴급 견인 확대 특약을 필수 점검해야 합니다.</p>
+            <p>전기차·PHEV는 하부 충격 시 배터리 팩이나 전동화 핵심 부품 수리비가 수백만 원에서 수천만 원대까지 급증할 수 있습니다. 표준약관상 친환경차량 중요부품 감가상각 기준과 전기차 전용 특약(배터리 신품가액 보상 특약, 견인 거리 50~100km 이상 확대 등) 가입 여부를 함께 확인하는 것이 유리합니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>가벼운 접촉사고로 수리비가 70만 원 나왔는데 자차 보험 처리를 하는 게 유리한가요?</h3>
+            <p class="direct-answer">자기부담금(최소 20만 원)을 공제한 실질 보상액은 50만 원이지만, 보험 처리 시 향후 3년간 무사고 할인이 유예되고 추가 사고 시 할증 위험이 생기므로 소액 단독 손상은 자비 수리와의 손익 비교가 필수입니다.</p>
+            <p>물적사고 할증기준 200만 원 가입 시 50만 원 지급은 사고점수 0.5점으로 즉시 등급이 하락하지는 않으나, 3년간 매년 내려갈 수 있는 무사고 등급 할인을 놓치게 되고 3년 내 또 한 번의 0.5점 사고가 나면 1등급(약 7.1% 수준) 할증됩니다. 가입 보험사의 '보험처리 할까말까' 사전 산출 기능을 통해 3년 누적 예상 보험료 증가분과 50만 원을 비교한 뒤 결정하세요.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>가족이나 지인이 하루만 내 BMW 7시리즈를 운전하려면 보험 변경 효력이 언제부터 발생하나요?</h3>
+            <p class="direct-answer">기존 계약의 운전자 범위·연령 한정 변경이나 단기운전자 확대 특약은 당일 24시(익일 00시)부터 보장이 개시되므로 반드시 운전 전날까지 변경 및 결제를 마쳐야 합니다.</p>
+            <p>당일 급하게 특약을 변경하고 곧바로 운전대를 잡으면 자정 이전 사고에 대해 대인배상Ⅰ을 제외한 모든 임의 담보(대물·자차 등) 보상을 받을 수 없습니다. 반대로 차량을 새로 출고해 최초로 가입할 때나 타인이 운전하는 '원데이 자동차보험(운전자 본인 가입)'은 상품 약관에 따라 가입 즉시 또는 지정 시각부터 효력이 개시되는 경우가 있으므로 상품 유형을 구분해 확인해야 합니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>2026년 하반기~2027년 적용 자동차보험 표준약관 개정은 BMW 7시리즈 오너에게 어떤 영향을 주나요?</h3>
+            <p class="direct-answer">2026년 9월 시행된 경상환자 8주 초과 치료 심사 및 향후치료비 지급 합리화는 불필요한 대인 배상 누수를 줄이는 방향이며, 2027년에는 가입 특약만 담은 맞춤형 약관 제공과 경력 인정 안내 강화로 소비자 확인 편의가 높아집니다.</p>
+            <p>과거 경상환자 과잉 장기 치료와 관행적 향후치료비 지급이 전체 자동차보험 손해율을 밀어 올리던 구조가 개선되면서, 대형·고가 수입차 보유자 역시 대인 사고 시 과도한 비합리적 합의금 부담이 완화되는 효과가 기대됩니다. 다만 매년 1분기~반기 단위로 보험사별 기본요율과 BMW 7시리즈 차량모델등급이 재조정되므로 갱신 전 비교 조회가 필요합니다.</p>
+          </div>
+        </section>
+
+      </article>
     </main>
-  </body>
+
+    <footer class="page-footer">
+      <h2>정보 출처 및 면책 고지</h2>
+      <p><strong>공식 제도·법령 참고 출처:</strong> 자동차손해배상보장법 및 동법 시행령 제3조(책임보험금 한도), 금융위원회·금융감독원 자동차보험 표준약관 및 경력인정기준·청년층 할인제도 안내 보도자료(2024년 4월·2026년 9월·2026년 11월), 보험개발원 차량모델등급·차량기준가액표 및 참조순보험요율 제도, 손해보험협회 공시 기준.</p>
+      <p><strong>안내 및 면책 사항:</strong> 본 문서는 2027년도 책임개시 계약 대비를 위한 일반 정보 제공 목적의 가이드이며, 특정 손해보험사나 보험상품의 가입 권유·유료 자문이 아닙니다. 실제 BMW 7시리즈 최종 보험료, 트림별 차량모델등급, 특약별 세부 할인율 및 인수 심사 기준은 가입자의 연령·사고이력·운전경력·차량연식과 손해보험사별 최신 공시 약관에 따라 달라지므로, 계약 체결 전 반드시 해당 보험사 약관·상품설명서와 보험개발원 공식 조회 시스템을 직접 확인하시기 바랍니다.</p>
+    </footer>
+  </div>
+</body>
 </html>
